@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MojaZarada.Pages.PregledPage"
+             Title="Pregled">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label x:Name="MesecLabel" FontSize="28" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="⚙" FontSize="20" WidthRequest="48" HeightRequest="48"
+            Padding="0" Clicked="OnPodesavanjaClicked" />
+            </Grid>
+
+            <Border BackgroundColor="#6d3fd1" Padding="16" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 16">
+                <VerticalStackLayout>
+                    <Label Text="Ukupno ti je ostalo" TextColor="White" />
+                    <Label x:Name="OstaloLabel" FontSize="40" FontAttributes="Bold" TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                    <VerticalStackLayout>
+                        <Label Text="Zarada" TextColor="Gray" />
+                        <Label x:Name="ZaradaLabel" FontSize="22" FontAttributes="Bold" TextColor="#6d3fd1" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                    <VerticalStackLayout>
+                        <Label Text="Troškovi" TextColor="Gray" />
+                        <Label x:Name="TroskoviLabel" FontSize="22" FontAttributes="Bold" TextColor="#b4461b" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label x:Name="RadnihDanaLabel" />
+                    <Label Grid.Column="1" x:Name="SatiLabel" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Poslednji unosi" FontSize="17" FontAttributes="Bold" VerticalOptions="Center" />
+                <Button Grid.Column="1" Text="Svi unosi ›" BackgroundColor="Transparent"
+            TextColor="#6d3fd1" Clicked="OnSviUnosiClicked" />
+            </Grid>
+
+
+            <CollectionView x:Name="UnosiList" HeightRequest="320">
+                <CollectionView.EmptyView>
+                    <Label Text="Još nema unosa. Dodaj ih na kartici Unos." TextColor="Gray" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,Auto" Padding="0,8">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Naslov}" />
+                                <Label Text="{Binding Podnaslov}" TextColor="Gray" FontSize="13" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding Iznos}" TextColor="{Binding Boja}"
+                                   FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
