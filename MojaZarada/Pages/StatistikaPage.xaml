@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MojaZarada.Pages.StatistikaPage"
+             Title="Statistika">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Statistika" FontSize="28" FontAttributes="Bold" />
+
+            <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="1.1*,*,*,*">
+                        <Label Text="Mesec" TextColor="Gray" FontSize="13" />
+                        <Label Grid.Column="1" Text="Zarada" TextColor="Gray" FontSize="13" HorizontalTextAlignment="End" />
+                        <Label Grid.Column="2" Text="Troškovi" TextColor="Gray" FontSize="13" HorizontalTextAlignment="End" />
+                        <Label Grid.Column="3" Text="Ostalo" TextColor="Gray" FontSize="13" HorizontalTextAlignment="End" />
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="TabelaMeseci" Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding .}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="1.1*,*,*,*">
+                                    <Label Text="{Binding Mesec}" FontSize="14" />
+                                    <Label Grid.Column="1" Text="{Binding Zarada}" FontSize="14" HorizontalTextAlignment="End" />
+                                    <Label Grid.Column="2" Text="{Binding Troskovi}" FontSize="14" HorizontalTextAlignment="End" />
+                                    <Label Grid.Column="3" Text="{Binding Ostalo}" FontSize="14" FontAttributes="Bold"
+                                           TextColor="{Binding Boja}" HorizontalTextAlignment="End" />
+                                </Grid>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                        <BindableLayout.EmptyView>
+                            <Label Text="Još nema unosa." TextColor="Gray" />
+                        </BindableLayout.EmptyView>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Prosek po mesecu" FontSize="17" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                    <VerticalStackLayout>
+                        <Label Text="Zarada" TextColor="Gray" />
+                        <Label x:Name="ProsekZaradaLabel" FontSize="22" FontAttributes="Bold" TextColor="#6d3fd1" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                        BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                    <VerticalStackLayout>
+                        <Label Text="Troškovi" TextColor="Gray" />
+                        <Label x:Name="ProsekTroskoviLabel" FontSize="22" FontAttributes="Bold" TextColor="#b4461b" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Prosečno ostane" TextColor="Gray" />
+                    <Label x:Name="ProsekOstaloLabel" Grid.Column="1" FontAttributes="Bold" />
+                </Grid>
+            </Border>
+
+            <Label x:Name="NapomenaLabel" TextColor="Gray" FontSize="12" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

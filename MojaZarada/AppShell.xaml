@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MojaZarada.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:MojaZarada.Pages"
+    Title="MojaZarada"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarBackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}"
+    Shell.TabBarForegroundColor="#6d3fd1"
+    Shell.TabBarTitleColor="#6d3fd1"
+    Shell.TabBarUnselectedColor="Gray">
+
+    <TabBar>
+        <ShellContent Title="Pregled" ContentTemplate="{DataTemplate pages:PregledPage}" />
+        <ShellContent Title="Kalendar" ContentTemplate="{DataTemplate pages:KalendarPage}" />
+        <ShellContent Title="Statistika" ContentTemplate="{DataTemplate pages:StatistikaPage}" />
+        <ShellContent Title="Unos" ContentTemplate="{DataTemplate pages:UnosPage}" />
+    </TabBar>
+</Shell>

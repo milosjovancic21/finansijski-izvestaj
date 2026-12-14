@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MojaZarada.Pages.UnosPage"
+             Title="Unos">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Label Text="Novi unos" FontSize="28" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button x:Name="PosaoDugme" Text="Posao" Clicked="OnPosaoClicked" />
+                <Button x:Name="TrosakDugme" Text="Trošak" Grid.Column="1" Clicked="OnTrosakClicked" />
+            </Grid>
+
+            <Label Text="Datum" />
+            <DatePicker x:Name="DatumPicker" />
+
+            <Label Text="Opis" />
+            <Entry x:Name="OpisEntry" Placeholder="npr. selidba, gorivo" />
+
+            <VerticalStackLayout x:Name="PosaoPolja" Spacing="14">
+                <Label Text="Sati" />
+                <Entry x:Name="SatiEntry" Keyboard="Numeric" Placeholder="npr. 8" />
+                <Label Text="Zarada (RSD)" />
+                <Entry x:Name="ZaradaEntry" Keyboard="Numeric" Placeholder="npr. 7200" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="TrosakPolja" Spacing="14" IsVisible="False">
+                <Label Text="Kategorija" />
+                <Picker x:Name="KategorijaPicker" Title="Izaberi kategoriju" />
+                <Label Text="Iznos (RSD)" />
+                <Entry x:Name="IznosEntry" Keyboard="Numeric" Placeholder="npr. 3000" />
+            </VerticalStackLayout>
+
+            <Button x:Name="SacuvajDugme" Text="Sačuvaj" Clicked="OnSacuvajClicked" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

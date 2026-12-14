@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MojaZarada.Pages.KalendarPage"
+             Title="Kalendar">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Text="‹" Clicked="OnPrethodniClicked" WidthRequest="48" />
+                <Label x:Name="MesecLabel" Grid.Column="1" FontSize="24" FontAttributes="Bold"
+                       HorizontalOptions="Center" VerticalOptions="Center" />
+                <Button Text="›" Grid.Column="2" Clicked="OnSledeciClicked" WidthRequest="48" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*,*,*,*,*">
+                <Label Text="P" HorizontalTextAlignment="Center" TextColor="Gray" />
+                <Label Text="U" Grid.Column="1" HorizontalTextAlignment="Center" TextColor="Gray" />
+                <Label Text="S" Grid.Column="2" HorizontalTextAlignment="Center" TextColor="Gray" />
+                <Label Text="Č" Grid.Column="3" HorizontalTextAlignment="Center" TextColor="Gray" />
+                <Label Text="P" Grid.Column="4" HorizontalTextAlignment="Center" TextColor="Gray" />
+                <Label Text="S" Grid.Column="5" HorizontalTextAlignment="Center" TextColor="Gray" />
+                <Label Text="N" Grid.Column="6" HorizontalTextAlignment="Center" TextColor="Gray" />
+            </Grid>
+
+            <Grid x:Name="MrezaDana" ColumnSpacing="6" RowSpacing="6" />
+
+            <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
+                    BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+                <VerticalStackLayout x:Name="DetaljiLayout" Spacing="10" />
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
