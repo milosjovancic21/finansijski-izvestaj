@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using MojaZarada.Services;
 
 
@@ -67,6 +67,14 @@ public partial class PregledPage : ContentPage
         TroskoviLabel.Text = Novac(potroseno);
         RadnihDanaLabel.Text = $"Radnih dana: {dani.Select(d => d.Datum.Date).Distinct().Count()}";
         SatiLabel.Text = $"Sati: {dani.Sum(d => d.Sati):0.#}";
+
+        var sledeci = (await _baza.DohvatiPlaniraneAsync()).FirstOrDefault(p => p.Datum >= DateTime.Now);
+        SledeciKartica.IsVisible = sledeci is not null;
+        if (sledeci is not null)
+        {
+            var naziv = string.IsNullOrWhiteSpace(sledeci.Opis) ? "Posao" : sledeci.Opis;
+            SledeciLabel.Text = $"Sledeći posao: {sledeci.Datum:dd.MM. u HH:mm} · {naziv}";
+        }
 
         var stavke = dani.Select(d => new Stavka
         {
