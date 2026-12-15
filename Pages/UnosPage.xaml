@@ -2,15 +2,19 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MojaZarada.Pages.UnosPage"
-             Title="Unos">
+             Title="Unos"
+             xmlns:controls="clr-namespace:MojaZarada.Controls"
+             Shell.TabBarIsVisible="False">
+    <Grid RowDefinitions="*,Auto">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14">
 
             <Label Text="Novi unos" FontSize="28" FontAttributes="Bold" />
 
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
                 <Button x:Name="PosaoDugme" Text="Posao" Clicked="OnPosaoClicked" />
                 <Button x:Name="TrosakDugme" Text="Trošak" Grid.Column="1" Clicked="OnTrosakClicked" />
+                <Button x:Name="PlaniranoDugme" Text="Planirano" Grid.Column="2" Clicked="OnPlaniranoClicked" />
             </Grid>
 
             <Label Text="Datum" />
@@ -33,7 +37,18 @@
                 <Entry x:Name="IznosEntry" Keyboard="Numeric" Placeholder="npr. 3000" />
             </VerticalStackLayout>
 
+            <VerticalStackLayout x:Name="PlaniranoPolja" Spacing="14" IsVisible="False">
+                <Label Text="Vreme početka" />
+                <TimePicker x:Name="VremePicker" />
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Podseti me dan pre (u 18:00)" VerticalOptions="Center" />
+                    <Switch x:Name="PodsetnikSwitch" Grid.Column="1" IsToggled="True" />
+                </Grid>
+            </VerticalStackLayout>
+
             <Button x:Name="SacuvajDugme" Text="Sačuvaj" Clicked="OnSacuvajClicked" Margin="0,10,0,0" />
         </VerticalStackLayout>
     </ScrollView>
+    <controls:DonjiMeni Grid.Row="1" Aktivna="unos" />
+    </Grid>
 </ContentPage>
