@@ -12,9 +12,9 @@
     Shell.TabBarUnselectedColor="Gray">
 
     <TabBar>
-        <ShellContent Title="Pregled" ContentTemplate="{DataTemplate pages:PregledPage}" />
-        <ShellContent Title="Kalendar" ContentTemplate="{DataTemplate pages:KalendarPage}" />
-        <ShellContent Title="Statistika" ContentTemplate="{DataTemplate pages:StatistikaPage}" />
-        <ShellContent Title="Unos" ContentTemplate="{DataTemplate pages:UnosPage}" />
+        <ShellContent Route="pregled" Title="Pregled" ContentTemplate="{DataTemplate pages:PregledPage}" />
+        <ShellContent Route="kalendar" Title="Kalendar" ContentTemplate="{DataTemplate pages:KalendarPage}" />
+        <ShellContent Route="statistika" Title="Statistika" ContentTemplate="{DataTemplate pages:StatistikaPage}" />
+        <ShellContent Route="unos" Title="Unos" ContentTemplate="{DataTemplate pages:UnosPage}" />
     </TabBar>
 </Shell>
