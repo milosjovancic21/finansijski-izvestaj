@@ -16,7 +16,7 @@ public partial class UnosPage : ContentPage
         DatumPicker.Date = DateTime.Today;
         KategorijaPicker.ItemsSource = new List<string>
         {
-            "Gorivo", "Hrana", "Prevoz", "Račune", "Oprema", "Ostalo"
+            "Gorivo", "Prodavnica", "Prevoz", "Računi", "Oprema", "Ostalo"
         };
     }
 
