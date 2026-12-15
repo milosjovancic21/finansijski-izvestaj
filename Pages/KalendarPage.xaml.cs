@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using Microsoft.Maui.Controls.Shapes;
 using MojaZarada.Models;
 using MojaZarada.Services;
@@ -22,6 +22,7 @@ public partial class KalendarPage : ContentPage
     private DateTime _mesec = new(DateTime.Today.Year, DateTime.Today.Month, 1);
     private DateTime _izabraniDan = DateTime.Today;
     private List<RadniDan> _radniDani = new();
+    private List<PlaniranPosao> _planirani = new();
 
     public KalendarPage(BazaPodataka baza)
     {
@@ -38,6 +39,7 @@ public partial class KalendarPage : ContentPage
     {
         base.OnAppearing();
         _radniDani = await _baza.DohvatiRadneDaneAsync();
+        _planirani = await _baza.DohvatiPlaniraneAsync();
         Nacrtaj();
     }
 
@@ -59,6 +61,7 @@ public partial class KalendarPage : ContentPage
         MrezaDana.Children.Clear();
 
         var radni = _radniDani.Select(d => d.Datum.Date).ToHashSet();
+        var planirani = _planirani.Select(p => p.Datum.Date).ToHashSet();
         int pomak = ((int)_mesec.DayOfWeek + 6) % 7;   // ponedeljak je prva kolona
         int brojDana = DateTime.DaysInMonth(_mesec.Year, _mesec.Month);
 
@@ -94,6 +97,14 @@ public partial class KalendarPage : ContentPage
                 broj.TextColor = Color.FromArgb("#4f2aa3");
                 broj.FontAttributes = FontAttributes.Bold;
             }
+
+            else if (planirani.Contains(datum))
+            {
+                polje.BackgroundColor = Color.FromArgb("#dff0f7");
+                broj.TextColor = Color.FromArgb("#1f5f78");
+                broj.FontAttributes = FontAttributes.Bold;
+            }
+
             else
             {
                 broj.SetAppThemeColor(Label.TextColorProperty, Colors.Black, Colors.White);
@@ -132,7 +143,9 @@ public partial class KalendarPage : ContentPage
         });
 
         var unosi = _radniDani.Where(x => x.Datum.Date == d).ToList();
-        if (unosi.Count == 0)
+        var planiraniDana = _planirani.Where(x => x.Datum.Date == d).ToList();
+
+        if (unosi.Count == 0 && planiraniDana.Count == 0)
         {
             DetaljiLayout.Add(new Label { Text = "Tog dana nema unosa.", TextColor = Colors.Gray });
             return;
@@ -156,15 +169,7 @@ public partial class KalendarPage : ContentPage
                 VerticalOptions = LayoutOptions.Center
             };
 
-            var obrisi = new Button
-            {
-                Text = "Obriši",
-                FontSize = 12,
-                HeightRequest = 34,
-                Padding = new Thickness(10, 0),
-                BackgroundColor = Color.FromArgb("#b4461b"),
-                TextColor = Colors.White
-            };
+            var obrisi = NapraviDugmeObrisi();
             obrisi.Clicked += async (s, e) =>
             {
                 if (await DisplayAlert("Brisanje", "Obrisati ovaj unos?", "Da", "Ne"))
@@ -175,20 +180,75 @@ public partial class KalendarPage : ContentPage
                 }
             };
 
-            var red = new Grid { ColumnSpacing = 10 };
-            red.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
-            red.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-            red.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
-            red.Add(levo, 0, 0);
-            red.Add(iznos, 1, 0);
-            red.Add(obrisi, 2, 0);
-            DetaljiLayout.Add(red);
+            DetaljiLayout.Add(NapraviRed(levo, iznos, obrisi));
         }
 
-        DetaljiLayout.Add(new Label
+        foreach (var plan in planiraniDana)
         {
-            Text = $"Ukupno: {Novac(unosi.Sum(x => x.Zarada))} RSD · {unosi.Sum(x => x.Sati):0.#} h",
-            FontAttributes = FontAttributes.Bold
-        });
+            var levo = new VerticalStackLayout();
+            levo.Add(new Label
+            {
+                Text = string.IsNullOrWhiteSpace(plan.Opis) ? "Planiran posao" : plan.Opis,
+                FontAttributes = FontAttributes.Bold
+            });
+            levo.Add(new Label
+            {
+                Text = plan.Podsetnik ? "Planirano · podsetnik uključen" : "Planirano",
+                TextColor = Colors.Gray,
+                FontSize = 13
+            });
+
+            var vreme = new Label
+            {
+                Text = plan.Datum.ToString("HH:mm"),
+                TextColor = Color.FromArgb("#2a7f9e"),
+                FontAttributes = FontAttributes.Bold,
+                VerticalOptions = LayoutOptions.Center
+            };
+
+            var obrisi = NapraviDugmeObrisi();
+            obrisi.Clicked += async (s, e) =>
+            {
+                if (await DisplayAlert("Brisanje", "Otkazati ovaj planirani posao?", "Da", "Ne"))
+                {
+                    await _baza.ObrisiPlaniranPosaoAsync(plan);
+                    _planirani = await _baza.DohvatiPlaniraneAsync();
+                    Nacrtaj();
+                }
+            };
+
+            DetaljiLayout.Add(NapraviRed(levo, vreme, obrisi));
+        }
+
+        if (unosi.Count > 0)
+        {
+            DetaljiLayout.Add(new Label
+            {
+                Text = $"Ukupno: {Novac(unosi.Sum(x => x.Zarada))} RSD · {unosi.Sum(x => x.Sati):0.#} h",
+                FontAttributes = FontAttributes.Bold
+            });
+        }
+    }
+
+    private static Button NapraviDugmeObrisi() => new()
+    {
+        Text = "Obriši",
+        FontSize = 12,
+        HeightRequest = 34,
+        Padding = new Thickness(10, 0),
+        BackgroundColor = Color.FromArgb("#b4461b"),
+        TextColor = Colors.White
+    };
+
+    private static Grid NapraviRed(View levo, View sredina, View desno)
+    {
+        var red = new Grid { ColumnSpacing = 10 };
+        red.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+        red.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        red.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Auto));
+        red.Add(levo, 0, 0);
+        red.Add(sredina, 1, 0);
+        red.Add(desno, 2, 0);
+        return red;
     }
 }
