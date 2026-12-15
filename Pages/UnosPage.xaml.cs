@@ -1,3 +1,4 @@
+
 using System.Globalization;
 using MojaZarada.Models;
 using MojaZarada.Services;
@@ -19,10 +20,12 @@ public partial class UnosPage : ContentPage
         _baza = baza;
         DatumPicker.Date = DateTime.Today;
         VremePicker.Time = new TimeSpan(8, 0, 0);
+
         KategorijaPicker.ItemsSource = new List<string>
         {
             "Gorivo", "Hrana", "Prevoz", "Račune", "Oprema", "Ostalo"
         };
+
         PostaviRezim(0);
     }
 
@@ -33,6 +36,7 @@ public partial class UnosPage : ContentPage
     private void PostaviRezim(int rezim)
     {
         _rezim = rezim;
+
         PosaoPolja.IsVisible = rezim == 0;
         TrosakPolja.IsVisible = rezim == 1;
         PlaniranoPolja.IsVisible = rezim == 2;
@@ -42,6 +46,7 @@ public partial class UnosPage : ContentPage
         Oboji(PlaniranoDugme, rezim == 2, Plava);
 
         SacuvajDugme.Text = rezim == 2 ? "Zakaži posao" : "Sačuvaj";
+
         SacuvajDugme.BackgroundColor = rezim switch
         {
             0 => Ljubicasta,
@@ -61,22 +66,35 @@ public partial class UnosPage : ContentPage
     private static bool TryParseBroj(string? tekst, out decimal broj)
     {
         var uredno = (tekst ?? "").Trim().Replace(',', '.');
-        return decimal.TryParse(uredno, NumberStyles.Number, CultureInfo.InvariantCulture, out broj);
+
+        return decimal.TryParse(
+            uredno,
+            NumberStyles.Number,
+            CultureInfo.InvariantCulture,
+            out broj
+        );
     }
 
     private async void OnSacuvajClicked(object? sender, EventArgs e)
     {
+        DateTime datum = DatumPicker.Date ?? DateTime.Today;
+
         if (_rezim == 0)
         {
-            if (!TryParseBroj(SatiEntry.Text, out var sati) || !TryParseBroj(ZaradaEntry.Text, out var zarada))
+            if (!TryParseBroj(SatiEntry.Text, out var sati) ||
+                !TryParseBroj(ZaradaEntry.Text, out var zarada))
             {
-                await DisplayAlert("Greška", "Upiši sate i zaradu kao brojeve.", "OK");
+                await DisplayAlertAsync(
+                    "Greška",
+                    "Upiši sate i zaradu kao brojeve.",
+                    "OK"
+                );
                 return;
             }
 
             await _baza.SacuvajRadniDanAsync(new RadniDan
             {
-                Datum = DatumPicker.Date,
+                Datum = datum,
                 Opis = OpisEntry.Text ?? "",
                 Sati = (double)sati,
                 Zarada = zarada
@@ -86,13 +104,17 @@ public partial class UnosPage : ContentPage
         {
             if (!TryParseBroj(IznosEntry.Text, out var iznos))
             {
-                await DisplayAlert("Greška", "Upiši iznos kao broj.", "OK");
+                await DisplayAlertAsync(
+                    "Greška",
+                    "Upiši iznos kao broj.",
+                    "OK"
+                );
                 return;
             }
 
             await _baza.SacuvajTrosakAsync(new Trosak
             {
-                Datum = DatumPicker.Date,
+                Datum = datum,
                 Opis = OpisEntry.Text ?? "",
                 Kategorija = KategorijaPicker.SelectedItem as string ?? "Ostalo",
                 Iznos = iznos
@@ -100,10 +122,15 @@ public partial class UnosPage : ContentPage
         }
         else
         {
-            var kada = DatumPicker.Date + VremePicker.Time;
+            var kada = datum + VremePicker.Time;
+
             if (kada <= DateTime.Now)
             {
-                await DisplayAlert("Greška", "Planirani posao mora biti u budućnosti.", "OK");
+                await DisplayAlertAsync(
+                    "Greška",
+                    "Planirani posao mora biti u budućnosti.",
+                    "OK"
+                );
                 return;
             }
 
@@ -113,10 +140,16 @@ public partial class UnosPage : ContentPage
                 Opis = OpisEntry.Text ?? "",
                 Podsetnik = PodsetnikSwitch.IsToggled
             });
+
             // Deo 2: ovde ide zakazivanje obaveštenja
         }
 
         OpisEntry.Text = SatiEntry.Text = ZaradaEntry.Text = IznosEntry.Text = "";
-        await DisplayAlert("Sačuvano", _rezim == 2 ? "Posao je zakazan." : "Unos je sačuvan.", "OK");
+
+        await DisplayAlertAsync(
+            "Sačuvano",
+            _rezim == 2 ? "Posao je zakazan." : "Unos je sačuvan.",
+            "OK"
+        );
     }
 }
