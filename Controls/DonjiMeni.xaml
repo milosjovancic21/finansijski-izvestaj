@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MojaZarada.Controls.DonjiMeni">
+    <Grid ColumnDefinitions="*,*,*,*" HeightRequest="56"
+          BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
+        <BoxView Grid.ColumnSpan="4" HeightRequest="1" VerticalOptions="Start"
+                 Color="{AppThemeBinding Light=#e3e0ec, Dark=#3a3350}" />
+
+        <Button x:Name="PregledDugme" Text="Pregled" CommandParameter="pregled"
+                Clicked="OnTabClicked" BackgroundColor="Transparent" CornerRadius="0"
+                FontSize="15" Padding="0" HeightRequest="56" />
+        <Button x:Name="KalendarDugme" Grid.Column="1" Text="Kalendar" CommandParameter="kalendar"
+                Clicked="OnTabClicked" BackgroundColor="Transparent" CornerRadius="0"
+                FontSize="15" Padding="0" HeightRequest="56" />
+        <Button x:Name="StatistikaDugme" Grid.Column="2" Text="Statistika" CommandParameter="statistika"
+                Clicked="OnTabClicked" BackgroundColor="Transparent" CornerRadius="0"
+                FontSize="15" Padding="0" HeightRequest="56" />
+        <Button x:Name="UnosDugme" Grid.Column="3" Text="Unos" CommandParameter="unos"
+                Clicked="OnTabClicked" BackgroundColor="Transparent" CornerRadius="0"
+                FontSize="15" Padding="0" HeightRequest="56" />
+    </Grid>
+</ContentView>
