@@ -134,9 +134,9 @@ public partial class UnosPage : ContentPage
                 return;
             }
 
-            await _baza.SacuvajPlaniranPosaoAsync(new PlaniranPosao
+                await _baza.SacuvajPlaniranPosaoAsync(new PlaniranPosao
             {
-                Datum = kada,
+                Datum = datum.Add(VremePicker.Time),
                 Opis = OpisEntry.Text ?? "",
                 Podsetnik = PodsetnikSwitch.IsToggled
             });
