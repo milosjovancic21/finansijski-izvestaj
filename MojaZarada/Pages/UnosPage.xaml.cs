@@ -7,35 +7,47 @@ namespace MojaZarada.Pages;
 public partial class UnosPage : ContentPage
 {
     private readonly BazaPodataka _baza;
-    private bool _jePosao = true;
+    private int _rezim;   // 0 = posao, 1 = trošak, 2 = planirano
+
+    private static readonly Color Ljubicasta = Color.FromArgb("#6d3fd1");
+    private static readonly Color Narandzasta = Color.FromArgb("#b4461b");
+    private static readonly Color Plava = Color.FromArgb("#2a7f9e");
 
     public UnosPage(BazaPodataka baza)
     {
         InitializeComponent();
         _baza = baza;
         DatumPicker.Date = DateTime.Today;
+        VremePicker.Time = new TimeSpan(8, 0, 0);
         KategorijaPicker.ItemsSource = new List<string>
         {
             "Gorivo", "Hrana", "Prevoz", "Račune", "Oprema", "Ostalo"
         };
+        PostaviRezim(0);
     }
 
-    private void OnPosaoClicked(object? sender, EventArgs e)
-    {
-        _jePosao = true;
-        PosaoPolja.IsVisible = true;
-        TrosakPolja.IsVisible = false;
-        OsveziDugmad();
-    }
+    private void OnPosaoClicked(object? sender, EventArgs e) => PostaviRezim(0);
+    private void OnTrosakClicked(object? sender, EventArgs e) => PostaviRezim(1);
+    private void OnPlaniranoClicked(object? sender, EventArgs e) => PostaviRezim(2);
 
-    private static readonly Color Ljubicasta = Color.FromArgb("#6d3fd1");
-    private static readonly Color Narandzasta = Color.FromArgb("#b4461b");
-
-    private void OsveziDugmad()
+    private void PostaviRezim(int rezim)
     {
-        Oboji(PosaoDugme, _jePosao, Ljubicasta);
-        Oboji(TrosakDugme, !_jePosao, Narandzasta);
-        SacuvajDugme.BackgroundColor = _jePosao ? Ljubicasta : Narandzasta;
+        _rezim = rezim;
+        PosaoPolja.IsVisible = rezim == 0;
+        TrosakPolja.IsVisible = rezim == 1;
+        PlaniranoPolja.IsVisible = rezim == 2;
+
+        Oboji(PosaoDugme, rezim == 0, Ljubicasta);
+        Oboji(TrosakDugme, rezim == 1, Narandzasta);
+        Oboji(PlaniranoDugme, rezim == 2, Plava);
+
+        SacuvajDugme.Text = rezim == 2 ? "Zakaži posao" : "Sačuvaj";
+        SacuvajDugme.BackgroundColor = rezim switch
+        {
+            0 => Ljubicasta,
+            1 => Narandzasta,
+            _ => Plava
+        };
     }
 
     private static void Oboji(Button dugme, bool izabrano, Color boja)
@@ -46,14 +58,6 @@ public partial class UnosPage : ContentPage
         dugme.BorderWidth = 1;
     }
 
-    private void OnTrosakClicked(object? sender, EventArgs e)
-    {
-        _jePosao = false;
-        PosaoPolja.IsVisible = false;
-        TrosakPolja.IsVisible = true;
-        OsveziDugmad();
-    }
-
     private static bool TryParseBroj(string? tekst, out decimal broj)
     {
         var uredno = (tekst ?? "").Trim().Replace(',', '.');
@@ -62,7 +66,7 @@ public partial class UnosPage : ContentPage
 
     private async void OnSacuvajClicked(object? sender, EventArgs e)
     {
-        if (_jePosao)
+        if (_rezim == 0)
         {
             if (!TryParseBroj(SatiEntry.Text, out var sati) || !TryParseBroj(ZaradaEntry.Text, out var zarada))
             {
@@ -78,7 +82,7 @@ public partial class UnosPage : ContentPage
                 Zarada = zarada
             });
         }
-        else
+        else if (_rezim == 1)
         {
             if (!TryParseBroj(IznosEntry.Text, out var iznos))
             {
@@ -94,9 +98,25 @@ public partial class UnosPage : ContentPage
                 Iznos = iznos
             });
         }
-        OsveziDugmad();
+        else
+        {
+            var kada = DatumPicker.Date + VremePicker.Time;
+            if (kada <= DateTime.Now)
+            {
+                await DisplayAlert("Greška", "Planirani posao mora biti u budućnosti.", "OK");
+                return;
+            }
+
+            await _baza.SacuvajPlaniranPosaoAsync(new PlaniranPosao
+            {
+                Datum = kada,
+                Opis = OpisEntry.Text ?? "",
+                Podsetnik = PodsetnikSwitch.IsToggled
+            });
+            // Deo 2: ovde ide zakazivanje obaveštenja
+        }
 
         OpisEntry.Text = SatiEntry.Text = ZaradaEntry.Text = IznosEntry.Text = "";
-        await DisplayAlert("Sačuvano", "Unos je sačuvan.", "OK");
+        await DisplayAlert("Sačuvano", _rezim == 2 ? "Posao je zakazan." : "Unos je sačuvan.", "OK");
     }
 }

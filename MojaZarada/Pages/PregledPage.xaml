@@ -20,6 +20,11 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border x:Name="SledeciKartica" IsVisible="False" Padding="16" StrokeThickness="0"
+        StrokeShape="RoundRectangle 16" BackgroundColor="#dff0f7">
+                <Label x:Name="SledeciLabel" TextColor="#1f5f78" FontAttributes="Bold" />
+            </Border>
+
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                 <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
                         BackgroundColor="{AppThemeBinding Light=White, Dark=#221d2e}">
