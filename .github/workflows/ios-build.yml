@@ -18,13 +18,18 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Verify SDK
+        run: |
+          dotnet --version
+          dotnet --info
+
       - name: Show Xcode version
         run: xcodebuild -version
 
       - name: Install MAUI workload
         run: dotnet workload install maui
 
-      - name: Verify .NET workloads
+      - name: Verify MAUI workload
         run: dotnet workload list
 
       - name: Restore project
@@ -44,7 +49,7 @@ jobs:
             -type d -name '*.app' -print -quit)
 
           if [ -z "$APP_PATH" ]; then
-            echo "ERROR: No .app bundle found!"
+            echo "No APP bundle found"
             find bin/Release/net10.0-ios -maxdepth 6 -print
             exit 1
           fi
@@ -62,7 +67,7 @@ jobs:
             "$GITHUB_WORKSPACE/FinansijskiIzvestaj-unsigned.ipa" \
             Payload
 
-      - name: Upload IPA artifact
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: FinansijskiIzvestaj-iOS
