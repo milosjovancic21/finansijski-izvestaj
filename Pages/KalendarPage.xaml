@@ -2,7 +2,10 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MojaZarada.Pages.KalendarPage"
+             xmlns:controls="clr-namespace:MojaZarada.Controls"
+             Shell.TabBarIsVisible="False"
              Title="Kalendar">
+    <Grid RowDefinitions="*,Auto">
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
 
@@ -32,4 +35,6 @@
 
         </VerticalStackLayout>
     </ScrollView>
+    <controls:DonjiMeni Grid.Row="1" Aktivna="kalendar" />
+    </Grid>
 </ContentPage>
