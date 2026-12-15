@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 9
+      - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '10.0.x'
@@ -24,26 +24,28 @@ jobs:
       - name: Install MAUI workload
         run: dotnet workload install maui
 
+      - name: Verify .NET workloads
+        run: dotnet workload list
+
       - name: Restore project
-        run: dotnet restore MojaZarada.csproj -p:TargetFramework=net9.0-ios
+        run: dotnet restore MojaZarada.csproj -p:TargetFramework=net10.0-ios
 
       - name: Build iOS application
         run: |
           dotnet publish MojaZarada.csproj \
-            -f net9.0-ios \
+            -f net10.0-ios \
             -c Release \
             -r ios-arm64 \
-            -p:EnableCodeSigning=false \
-            --no-restore
+            -p:EnableCodeSigning=false
 
       - name: Package unsigned IPA
         run: |
-          APP_PATH=$(find bin/Release/net9.0-ios \
+          APP_PATH=$(find bin/Release/net10.0-ios \
             -type d -name '*.app' -print -quit)
 
           if [ -z "$APP_PATH" ]; then
             echo "ERROR: No .app bundle found!"
-            find bin/Release/net9.0-ios -maxdepth 5 -print
+            find bin/Release/net10.0-ios -maxdepth 6 -print
             exit 1
           fi
 
