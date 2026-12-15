@@ -1,4 +1,4 @@
-﻿using SQLite;
+using SQLite;
 using MojaZarada.Models;
 
 namespace MojaZarada.Services;
@@ -16,6 +16,7 @@ public class BazaPodataka
         _baza = new SQLiteAsyncConnection(putanja);
         await _baza.CreateTableAsync<RadniDan>();
         await _baza.CreateTableAsync<Trosak>();
+        await _baza.CreateTableAsync<PlaniranPosao>();
         return _baza;
     }
 
@@ -61,5 +62,27 @@ public class BazaPodataka
     {
         var baza = await InitAsync();
         await baza.DeleteAsync(trosak);
+    }
+
+    // ---- Planirani poslovi ----
+    public async Task<List<PlaniranPosao>> DohvatiPlaniraneAsync()
+    {
+        var baza = await InitAsync();
+        return await baza.Table<PlaniranPosao>().OrderBy(p => p.Datum).ToListAsync();
+    }
+
+    public async Task SacuvajPlaniranPosaoAsync(PlaniranPosao posao)
+    {
+        var baza = await InitAsync();
+        if (posao.Id == 0)
+            await baza.InsertAsync(posao);
+        else
+            await baza.UpdateAsync(posao);
+    }
+
+    public async Task ObrisiPlaniranPosaoAsync(PlaniranPosao posao)
+    {
+        var baza = await InitAsync();
+        await baza.DeleteAsync(posao);
     }
 }
