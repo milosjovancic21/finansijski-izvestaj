@@ -2,8 +2,12 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MojaZarada.Pages.PregledPage"
-             Title="Pregled">
-    <ScrollView>
+             Title="Pregled"
+             xmlns:controls="clr-namespace:MojaZarada.Controls"
+             Shell.TabBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="16">
 
             <Grid ColumnDefinitions="*,Auto">
@@ -18,6 +22,11 @@
                     <Label Text="Ukupno ti je ostalo" TextColor="White" />
                     <Label x:Name="OstaloLabel" FontSize="40" FontAttributes="Bold" TextColor="White" />
                 </VerticalStackLayout>
+            </Border>
+
+            <Border x:Name="SledeciKartica" IsVisible="False" Padding="16" StrokeThickness="0"
+        StrokeShape="RoundRectangle 16" BackgroundColor="#dff0f7">
+                <Label x:Name="SledeciLabel" TextColor="#1f5f78" FontAttributes="Bold" />
             </Border>
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
@@ -71,4 +80,6 @@
             </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
+        <controls:DonjiMeni Grid.Row="1" Aktivna="pregled" />
+    </Grid>
 </ContentPage>
