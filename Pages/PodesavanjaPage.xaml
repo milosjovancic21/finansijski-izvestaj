@@ -3,7 +3,8 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MojaZarada.Pages.PodesavanjaPage"
              Title="Podešavanja"
-             Shell.NavBarIsVisible="True">
+             Shell.NavBarIsVisible="True"
+             Shell.TabBarIsVisible="False">
     <VerticalStackLayout Padding="20" Spacing="16">
 
         <Border Padding="16" StrokeThickness="0" StrokeShape="RoundRectangle 16"
